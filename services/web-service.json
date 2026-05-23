@@ -1,0 +1,21 @@
+{
+  "service": {
+    "name": "web",
+    "id":   "web-01",
+    "port": 8080,
+    "tags": ["production", "v2"],
+    "meta": {
+      "version": "2.0.1",
+      "environment": "production"
+    },
+    "check": {
+      "id":       "web-health",
+      "name":     "HTTP health check",
+      "http":     "http://localhost:8080/health",
+      "interval": "10s",
+      "timeout":  "2s",
+      "method":   "GET",
+      "deregister_critical_service_after": "5m"
+    }
+  }
+}
